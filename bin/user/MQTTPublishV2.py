@@ -458,8 +458,8 @@ class MQTTPublish(StdService):
         self.manager_dict = weewx.manager.get_manager_dict_from_config(config_dict, data_binding)
 
         self.topics_loop, self.topics_archive = self.configure_topics(service_dict)
-        # self.logger.logdbg(f"archive topic configuration is: {self.topics_archive}")
-        # self.logger.logdbg(f"loop topic configuration is: {self.topics_loop}")
+        self.logger.logdbg(f"archive topic configuration is: {self.topics_archive}")
+        self.logger.logdbg(f"loop topic configuration is: {self.topics_loop}")
 
         self.mqtt_config = {}
         self.mqtt_config["keepalive"] = to_int(service_dict.get("keepalive", 60))
@@ -480,8 +480,8 @@ class MQTTPublish(StdService):
         self.mqtt_config["lwt"] = service_dict.get("lwt")
 
         sanitized_mqtt_config = {k: self.mqtt_config[k] for k in set(list(self.mqtt_config.keys())) - set(exclude_keys)}
-        #self.logger.logdbg(f"sanitized mqtt_config removed {exclude_keys}")
-        #self.logger.logdbg(f"sanitized_mqtt_config is {sanitized_mqtt_config}")
+        self.logger.logdbg(f"sanitized mqtt_config removed {exclude_keys}")
+        self.logger.logdbg(f"sanitized_mqtt_config is {sanitized_mqtt_config}")
 
         self.max_thread_restarts = to_int(service_dict.get("max_thread_restarts", 2))
         # ToDo: change this so it gets reset to zero when the thread is fully up and running (connected) - not as easy as it sounds
